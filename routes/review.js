@@ -1,5 +1,5 @@
 const express = require("express");
-const router = express.Router();
+const router = express.Router({mergeParams: true});
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {reviewSchema} = require("../schema.js");
@@ -25,7 +25,6 @@ router.post("/",
     listing.reviews.push(newReview);
     await newReview.save();
     await listing.save();
-    console.log("Review Save");
     res.redirect(`/listings/${req.params.id}`);
 }));
 

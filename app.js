@@ -8,7 +8,6 @@ const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
 const Review = require("./models/review.js");
-
 const listings = require("./routes/listing.js");
 const reviews = require("./routes/review.js");
 
@@ -38,7 +37,6 @@ async function main() {
 app.get("/", (req, res) => {
     res.send("Hi, I am root");
 });
-
 app.use("/listings", listings);
 app.use("/listings/:id/reviews", reviews);
 
@@ -47,7 +45,6 @@ app.use("/listings/:id/reviews", reviews);
 app.use((req, res, next) => {
     next(new ExpressError(404, "Page not found!"));
 });
-
 
 // Global Error Handler
 app.use((err, req, res, next) => {
