@@ -5,11 +5,10 @@ const path = require("path");
 const port = 8080;
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
-const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
-const Review = require("./models/review.js");
 const listings = require("./routes/listing.js");
 const reviews = require("./routes/review.js");
+const session = require("express-session");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/stayora";
 
@@ -20,6 +19,13 @@ app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "/public")));
 app.engine("ejs", ejsMate);
+
+const sessionOptions = {
+    secret: "mysupersecretcode",
+    resave: false,
+    saveUninitialized: true,
+}
+app.use(session(sessionOptions));
 
 
 main()
@@ -48,8 +54,8 @@ app.use((req, res, next) => {
 
 // Global Error Handler
 app.use((err, req, res, next) => {
-    let { status = 500, message="Something went wrong!" } = err;
-    res.render("listings/error.ejs", {message});
+    let { status = 500, message = "Something went wrong!" } = err;
+    res.render("listings/error.ejs", { message });
     // res.status(status).send(message);
 });
 
