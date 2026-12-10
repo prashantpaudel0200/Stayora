@@ -112,3 +112,26 @@ footer{
     padding-left: 0;
     padding-right: 0;
 }
+
+
+.custom-alert {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 14px 20px;
+    border: 1px solid #a3cfbb;
+    border-radius: 10px;
+    background-color: #f0fff6;
+    color: #146c43;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-alert i {
+    font-size: 20px;
+}
+
+.custom-alert .btn-close {
+    margin-left: auto;
+}
