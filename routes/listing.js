@@ -45,14 +45,24 @@ router.post(
 router.get("/:id",wrapAsync(async (req, res) => {
     let id = req.params.id;
     let listing = await Listing.findById(id).populate("reviews");
-    res.render("listings/show.ejs", { listing });
+    if(!listing){
+        req.flash("error", "Cannot find that listing!");
+        res.redirect("/listings");
+    } else{
+        res.render("listings/show.ejs", { listing });
+    }
 }));
 
 //EDIT ROUTE
 router.get("/:id/edit", wrapAsync(async (req, res) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
+    if(!listing){
+        req.flash("error", "Cannot find that listing!");
+        res.redirect("/listings");
+    } else{
     res.render("listings/edit.ejs", { listing });
+    }
 }));
 
 //UPDATE ROUTE

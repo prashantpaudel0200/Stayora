@@ -1,8 +1,6 @@
-
 <% if(success && success.length){ %>
-    <div class="alert alert-dismissible fade show custom-alert"
+    <div class="alert alert-dismissible fade show custom-alert d-inline-block"
          role="alert">
-
         <i class="fa-regular fa-circle-check"></i>
         <span><%= success %></span>
 
@@ -11,5 +9,12 @@
                 data-bs-dismiss="alert"
                 aria-label="Close">
         </button>
+    </div>
+<% } %>
+
+<% if(error && error.length){ %>
+    <div class="alert theme-danger d-inline-block" role="alert">
+    <%= error %>
+     <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <% } %>
