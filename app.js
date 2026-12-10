@@ -6,9 +6,8 @@ const port = 8080;
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
-const listings = require("./routes/listing.js");
-const reviews = require("./routes/review.js");
 const session = require("express-session");
+const flash = require("connect-flash");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/stayora";
 
@@ -31,6 +30,12 @@ const sessionOptions = {
     },
 }
 app.use(session(sessionOptions));
+app.use(flash());
+
+app.use((req, res, next)=>{
+    res.locals.success = req.flash("success");
+    next();
+})
 
 
 main()
@@ -48,6 +53,10 @@ async function main() {
 app.get("/", (req, res) => {
     res.send("Hi, I am root");
 });
+
+const listings = require("./routes/listing.js");
+const reviews = require("./routes/review.js");
+
 app.use("/listings", listings);
 app.use("/listings/:id/reviews", reviews);
 
@@ -63,6 +72,7 @@ app.use((err, req, res, next) => {
     res.render("listings/error.ejs", { message });
     // res.status(status).send(message);
 });
+
 
 app.listen(port, () => {
     console.log(`App is listening on port ${port}`);

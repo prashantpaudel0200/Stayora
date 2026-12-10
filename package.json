@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/prashantpaudel0200/Stayora#readme",
   "dependencies": {
+    "connect-flash": "^0.1.1",
     "cookie-parser": "^1.4.7",
     "ejs": "^7.0.1",
     "ejs-mate": "^4.0.0",
