@@ -11,7 +11,6 @@ const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
-
 const MONGO_URL = "mongodb://127.0.0.1:27017/stayora";
 
 app.set("views engine", "ejs");
@@ -68,11 +67,19 @@ app.get("/", (req, res) => {
 
 const listings = require("./routes/listing.js");
 const reviews = require("./routes/review.js");
-const user = require("./models/user.js");
+
+app.get("/demouser", async(req, res)=>{
+    let fakeUser = new User({
+        email: "student@gmail.com",
+        username: "Sigma-Student",
+    });
+
+    let registeredUser = await User.register(fakeUser, "helloworld");
+    res.send(registeredUser);
+});
 
 app.use("/listings", listings);
 app.use("/listings/:id/reviews", reviews);
-
 
 // 404 Error Handler
 app.use((req, res, next) => {
@@ -82,10 +89,8 @@ app.use((req, res, next) => {
 // Global Error Handler
 app.use((err, req, res, next) => {
     let { status = 500, message = "Something went wrong!" } = err;
-    res.render("listings/error.ejs", { message });
-    // res.status(status).send(message);
+    res.status(status).render("listings/error.ejs", {message});
 });
-
 
 app.listen(port, () => {
     console.log(`App is listening on port ${port}`);
