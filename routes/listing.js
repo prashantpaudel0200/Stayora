@@ -27,7 +27,7 @@ router.get("/", wrapAsync(async (req, res) => {
 
 //ADD NEW LISTING ROUTE
 router.get("/new", 
-    isLoggedin,
+    isLoggedin("You must be logged in to create new listing"),
     wrapAsync(async (req, res) => {
     res.render("listings/new.ejs");
 }));
@@ -35,7 +35,7 @@ router.get("/new",
 //UPLOAD NEW LISTING
 router.post(
     "/", 
-    isLoggedin,
+    isLoggedin("You must be logged in to create a listing"),
     validateListing,
     wrapAsync(async (req, res) => {
     const newListing = new Listing(req.body.listing);
@@ -59,7 +59,7 @@ router.get("/:id",
 
 //EDIT ROUTE
 router.get("/:id/edit",
-    isLoggedin, 
+    isLoggedin("You must be logged in to edit a listing"),
     wrapAsync(async (req, res) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
@@ -73,7 +73,7 @@ router.get("/:id/edit",
 
 //UPDATE ROUTE
 router.put("/:id",
-    isLoggedin,
+    isLoggedin("You must be logged in to edit a listing"),
     validateListing,
     wrapAsync(async (req, res) => {
     let { id } = req.params;
@@ -84,7 +84,7 @@ router.put("/:id",
 
 //DELETE ROUTE
 router.delete("/:id", 
-    isLoggedin,
+    isLoggedin("You must be logged in to delete a listing"),
     wrapAsync(async (req, res) => {
     let { id } = req.params;
     await Listing.findByIdAndDelete(id);
