@@ -39,6 +39,7 @@ router.post(
     validateListing,
     wrapAsync(async (req, res) => {
     const newListing = new Listing(req.body.listing);
+    newListing.owner = req.user.id;
     await newListing.save();
     req.flash("success", "New Listing Created!");
     res.redirect("/listings");
@@ -48,7 +49,11 @@ router.post(
 router.get("/:id",
     wrapAsync(async (req, res) => {
     let id = req.params.id;
-    let listing = await Listing.findById(id).populate("reviews");
+    console.log(req.params.id)
+    let listing = await Listing.findById(id)
+        .populate("reviews")
+        .populate("owner");
+    // console.log(listing);
     if(!listing){
         req.flash("error", "Cannot find that listing!");
         res.redirect("/listings");

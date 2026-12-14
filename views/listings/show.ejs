@@ -11,6 +11,7 @@
                 <img src="<%= listing.image %>" class="card-img-top show-img" alt="...">
                 <div class="card-body">
                     <p class="card-text">
+                        <i>Owner By: <%= listing.owner.username %></i><br>
                         <%= listing.description %>
                             <br>
                             NPR <%= listing.price.toLocaleString('en-NP') %><br>
