@@ -37,5 +37,15 @@ router.post("/login",
         req.flash("success", "Welcome to Stayora. You are loggedin");
         res.redirect("/listings");
     });
+
+router.get("/logout", (req, res, next)=>{
+    req.logout((err)=>{
+        if(err){
+            return next(err);
+        }
+        req.flash("success", "You have been logged out!");
+        res.redirect("/listings");
+    })
+});
     
 module.exports = router;

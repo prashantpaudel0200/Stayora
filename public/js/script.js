@@ -29,3 +29,22 @@
 
     });
 })();
+
+
+let togglePassword = document.querySelector("#togglePassword");
+let password = document.querySelector("#password");
+let toggleIcon = document.querySelector("#toggleIcon");
+
+togglePassword.addEventListener("click", function () {
+
+    // Toggle password visibility
+    if (password.type === "password") {
+        password.type = "text";
+        toggleIcon.classList.replace("bi-eye", "bi-eye-slash");
+    } 
+    else {
+        password.type = "password";
+        toggleIcon.classList.replace("bi-eye-slash", "bi-eye");
+    }
+
+});

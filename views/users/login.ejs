@@ -1,38 +1,29 @@
 <% layout("/layouts/boilerplate") -%>
-<div class="row mt-3">
-    <h1 class="col-6 offset-3">Login to Stayora</h1>
+    <div class="row mt-3">
+        <h1 class="col-6 offset-3">Login to Stayora</h1>
 
-    <div class="col-6 offset-3">
-        <form action="/login" method="POST" class="needs-validation">
-            <div class="mb-3">
-                <label for="username" class="form-label">Username</label>
-                <input
-                    name="username"
-                    id="username"
-                    type="text"
-                    class="form-control"
-                    required
-                    minlength="3"
-                />
-            </div>
-            
-            <!-- Password -->
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input
-                    name="password"
-                    id="password"
-                    type="password"
-                    class="form-control"
-                    required
-                    minlength="8"
-                />
-            </div>
+        <div class="col-6 offset-3">
+            <form action="/login" method="POST" class="needs-validation">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input name="username" id="username" type="text" class="form-control" required minlength="3" />
+                </div>
 
-            <button type="submit" class="btn-solid theme-success">
-                Login
-            </button>
+                <!-- Password -->
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <input name="password" id="password" type="password" class="form-control" required
+                            minlength="8" />
+                        <span class="input-group-text" id="togglePassword" style="cursor: pointer;">
+                            <i class="fa-solid fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-solid theme-success">
+                    Login
+                </button>
 
-        </form>
+            </form>
+        </div>
     </div>
-</div>
