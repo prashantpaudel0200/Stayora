@@ -4,7 +4,7 @@ const Listing = require("../models/listing.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {listingSchema} = require("../schema.js");
-
+const {isLoggedin} = require("../middleware.js");
 
 const validateListing = (req, res, next)=>{
     let {error} = listingSchema.validate(req.body);
@@ -26,13 +26,16 @@ router.get("/", wrapAsync(async (req, res) => {
 }));    
 
 //ADD NEW LISTING ROUTE
-router.get("/new", wrapAsync(async (req, res) => {
+router.get("/new", 
+    isLoggedin,
+    wrapAsync(async (req, res) => {
     res.render("listings/new.ejs");
 }));
 
 //UPLOAD NEW LISTING
 router.post(
     "/", 
+    isLoggedin,
     validateListing,
     wrapAsync(async (req, res) => {
     const newListing = new Listing(req.body.listing);
@@ -42,7 +45,8 @@ router.post(
 }));
 
 //SHOW ROUTE
-router.get("/:id",wrapAsync(async (req, res) => {
+router.get("/:id",
+    wrapAsync(async (req, res) => {
     let id = req.params.id;
     let listing = await Listing.findById(id).populate("reviews");
     if(!listing){
@@ -54,7 +58,9 @@ router.get("/:id",wrapAsync(async (req, res) => {
 }));
 
 //EDIT ROUTE
-router.get("/:id/edit", wrapAsync(async (req, res) => {
+router.get("/:id/edit",
+    isLoggedin, 
+    wrapAsync(async (req, res) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
     if(!listing){
@@ -67,6 +73,7 @@ router.get("/:id/edit", wrapAsync(async (req, res) => {
 
 //UPDATE ROUTE
 router.put("/:id",
+    isLoggedin,
     validateListing,
     wrapAsync(async (req, res) => {
     let { id } = req.params;
@@ -76,7 +83,9 @@ router.put("/:id",
 }));
 
 //DELETE ROUTE
-router.delete("/:id", wrapAsync(async (req, res) => {
+router.delete("/:id", 
+    isLoggedin,
+    wrapAsync(async (req, res) => {
     let { id } = req.params;
     await Listing.findByIdAndDelete(id);
     req.flash("success", "Listing Deleted!");
