@@ -40,7 +40,11 @@ router.post("/login",
     }),
     async(req, res)=>{
         req.flash("success", "Welcome to Stayora. You are loggedin");
+        if(res.locals.redirectUrl){
         res.redirect(res.locals.redirectUrl);
+        } else{
+            res.redirect("/listings");
+        }
     });
 
 router.get("/logout", (req, res, next)=>{
