@@ -19,7 +19,7 @@
                     </p>
                 </div>
             </div>
-            <% if(currentUser && currentUser.id == listing.owner) { %>
+            <% if(currentUser && (currentUser.id == listing.owner.id)) { %>
             <div class="btns">
                 <a href="/listings/<%= listing.id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit </a>
                 <form method="POST" action="/listings/<%= listing.id %>?_method=DELETE">
