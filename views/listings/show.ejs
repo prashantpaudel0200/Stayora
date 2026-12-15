@@ -19,6 +19,7 @@
                     </p>
                 </div>
             </div>
+            <% if(currentUser && currentUser.id == listing.owner) { %>
             <div class="btns">
                 <a href="/listings/<%= listing.id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit </a>
                 <form method="POST" action="/listings/<%= listing.id %>?_method=DELETE">
@@ -26,7 +27,7 @@
                 </form>
             </div>
         </div>
-
+        <% } %>
         <div class="col-8 offset-3 mb-3 mt-3">
             <hr />
             <h4>Leave a Review </h4>

@@ -49,7 +49,6 @@ router.post(
 router.get("/:id",
     wrapAsync(async (req, res) => {
     let id = req.params.id;
-    console.log(req.params.id)
     let listing = await Listing.findById(id)
         .populate("reviews")
         .populate("owner");
