@@ -2,19 +2,9 @@ const express = require("express");
 const router = express.Router();
 const Listing = require("../models/listing.js");
 const wrapAsync = require("../utils/wrapAsync.js");
-const ExpressError = require("../utils/ExpressError.js");
-const {listingSchema} = require("../schema.js");
-const {isLoggedin} = require("../middleware.js");
+const {isLoggedin, isOwner, validateListing} = require("../middleware.js");
 
-const validateListing = (req, res, next)=>{
-    let {error} = listingSchema.validate(req.body);
-    if(error){
-        let errMsg = error.details.map((el) => el.message).join(",");
-        throw new ExpressError(400, errMsg);
-    } else{
-        next();
-    }
-};
+
 
 //INDEX ROUTE
 router.get("/", wrapAsync(async (req, res) => {
@@ -64,31 +54,39 @@ router.get("/:id",
 //EDIT ROUTE
 router.get("/:id/edit",
     isLoggedin("You must be logged in to edit a listing"),
+    isOwner,
     wrapAsync(async (req, res) => {
     let { id } = req.params;
     let listing = await Listing.findById(id);
     if(!listing){
         req.flash("error", "Cannot find that listing!");
-        res.redirect("/listings");
-    } else{
-    res.render("listings/edit.ejs", { listing });
+        return res.redirect("/listings");
+    } else {
+    return res.render("listings/edit.ejs", { listing });
     }
 }));
 
 //UPDATE ROUTE
 router.put("/:id",
     isLoggedin("You must be logged in to edit a listing"),
+    isOwner,
     validateListing,
     wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    await Listing.findByIdAndUpdate(id, { ...req.body.listing }, { runValidators: true });
-    req.flash("success", "Listing Updated!");
-    res.redirect(`/listings/${id}`);
+        let { id } = req.params;
+        let listing = await Listing.findById(id);
+        if(!listing.owner.equals(res.locals.currentUser.id)){
+            req.flash("error", "You don't have authority to do that.");
+            return res.redirect(`/listings/${id}`);
+        }
+        await Listing.findByIdAndUpdate( id, { ...req.body.listing }, { runValidators: true });
+            req.flash("success", "Listing Updated!");
+            return res.redirect(`/listings/${id}`);
 }));
 
 //DELETE ROUTE
 router.delete("/:id", 
     isLoggedin("You must be logged in to delete a listing"),
+    isOwner,
     wrapAsync(async (req, res) => {
     let { id } = req.params;
     await Listing.findByIdAndDelete(id);
