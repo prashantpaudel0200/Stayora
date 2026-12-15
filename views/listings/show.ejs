@@ -19,61 +19,65 @@
                     </p>
                 </div>
             </div>
-           <!-- start -->
-            <div class="btns">
-                <a href="/listings/<%= listing.id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit </a>
-                <form method="POST" action="/listings/<%= listing.id %>?_method=DELETE">
-                    <button class="btn btn-dark offset-4"> Delete </button>
+            <% if(currentUser && (currentUser.id==listing.owner.id)) { %>
+                <div class="btns">
+                    <a href="/listings/<%= listing.id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit </a>
+                    <form method="POST" action="/listings/<%= listing.id %>?_method=DELETE">
+                        <button class="btn btn-dark offset-4"> Delete </button>
+                    </form>
+                </div>
+             <% } %>
+        </div>
+        
+            <div class="col-8 offset-3 mb-3 mt-3">
+                <hr />
+                <h4>Leave a Review </h4>
+                <form action="/listings/<%= listing.id %>/reviews" method="POST">
+                    <div class="mb-3 mt-3">
+                        <label class="form-label">Rating</label>
+                        <input type="range" min="1" max="5" name="review[rating]" class="form-range">
+                    </div>
+                    <div class="mb-3 mt-3">
+                        <label class="form-label">Comment</label>
+                        <textarea name="review[comment]" id="comment" cols="30" , rows="5" class="form-control"
+                            required></textarea>
+                    </div>
+                    <button class="btn btn-outline-dark mb-3 mt-3">Submit</button>
                 </form>
             </div>
-        </div>
-       <!-- end -->
-        <div class="col-8 offset-3 mb-3 mt-3">
+
+
             <hr />
-            <h4>Leave a Review </h4>
-            <form action="/listings/<%= listing.id %>/reviews" method="POST">
-                <div class="mb-3 mt-3">
-                    <label class="form-label">Rating</label>
-                    <input type="range" min="1" max="5" name="review[rating]" class="form-range">
-                </div>
-                <div class="mb-3 mt-3">
-                    <label class="form-label">Comment</label>
-                    <textarea name="review[comment]" id="comment" cols="30" , rows="5" class="form-control"
-                        required></textarea>
-                </div>
-                <button class="btn btn-outline-dark mb-3 mt-3">Submit</button>
-            </form>
-        </div>
 
+            <p><b>All Reviews</b></p>
 
-        <hr />
+            <% if (listing.reviews.length> 0) { %>
+                <div class="row">
+                    <% for (review of listing.reviews) { %>
+                        <div class="col-6 mb-3">
+                            <div class="card border border-dark" style="padding: 10px;">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                       Namaste
+                                    </h5>
 
-        <p><b>All Reviews</b></p>
+                                    <p class="class-text">
+                                        <%= review.comment %>
+                                    </p>
 
-        <% if (listing.reviews.length> 0) { %>
-            <div class="row">
-                <% for (review of listing.reviews) { %>
-                    <div class="col-6 mb-3">
-                        <div class="card border border-dark" style="padding: 10px;">
-                            <div class="card-body">
-                                <h5 class="card-title"><%= currentUser.username %></h5>
-
-                                <p class="class-text">
-                                    <%= review.comment %>
-                                </p>
-
-                                <p class="class-text">
-                                    <%= review.rating %> Star Rating
-                                </p>
-                                <form method="POST" action="/listings/<%= listing.id %>/reviews/<%= review.id %>?_method=DELETE">
-                                    <button class="btn btn-dark">Delete</button>
-                                </form>
+                                    <p class="class-text">
+                                        <%= review.rating %> Star Rating
+                                    </p>
+                                    <form method="POST"
+                                        action="/listings/<%= listing.id %>/reviews/<%= review.id %>?_method=DELETE">
+                                        <button class="btn btn-dark">Delete</button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                </div>
+            <% } %>
+                <% } else { %>
+                    <p>No Review Yet</p>
                     <% } %>
-            </div>
-            <% } else { %>
-                <p>No Review Yet</p>
-                <% } %>
-                
+    </body>
