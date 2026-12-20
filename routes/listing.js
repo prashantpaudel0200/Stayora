@@ -40,8 +40,13 @@ router.get("/:id",
     wrapAsync(async (req, res) => {
     let id = req.params.id;
     let listing = await Listing.findById(id)
-        .populate("reviews")
-        .populate("owner");
+        .populate({
+            path: "reviews",
+            populate: {
+                path:"author",
+            }
+        })
+        .populate("owner")
     // console.log(listing);
     if(!listing){
         req.flash("error", "Cannot find that listing!");
