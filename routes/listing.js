@@ -4,16 +4,11 @@ const Listing = require("../models/listing.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const {isLoggedin, isOwner, validateListing} = require("../middleware.js");
 
+const listingController = require("../controllers/listings.js");
 
 
 //INDEX ROUTE
-router.get("/", wrapAsync(async (req, res) => {
-    let allListings = await Listing.find({})
-        .catch((err) => {
-            console.log("Fail to fetch listing data", err);
-        });
-    res.render("listings/index.ejs", { allListings });
-}));    
+router.get("/", wrapAsync(listingController.index));    
 
 //ADD NEW LISTING ROUTE
 router.get("/new", 
