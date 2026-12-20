@@ -29,6 +29,7 @@
              <% } %>
         </div>
         
+        <% if(currentUser) { %>
             <div class="col-8 offset-3 mb-3 mt-3">
                 <hr />
                 <h4>Leave a Review </h4>
@@ -46,7 +47,7 @@
                 </form>
             </div>
 
-
+        <% } %>
             <hr />
 
             <p><b>All Reviews</b></p>
@@ -75,8 +76,8 @@
                                 </div>
                             </div>
                         </div>
+                    <% } %>
                 </div>
-            <% } %>
                 <% } else { %>
                     <p>No Review Yet</p>
                     <% } %>

@@ -9,7 +9,6 @@ module.exports.isLoggedin = (message = "You must be logged in") => {
             req.flash("error", message);
             return res.redirect("/login");
         }
-
         next();
     };
 };
