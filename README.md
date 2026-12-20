@@ -54,7 +54,6 @@ Stayora follows the **Model-View-Controller (MVC)** architectural pattern:
 - **Routes** (`routes/`) map HTTP requests to the appropriate middleware and application handlers.
 - Shared request logic is organized in `middleware.js`, `schema.js`, and `utils/`.
 
-> MVC is an architectural pattern used in this Express application rather than an MVC framework built into Express itself.
 
 ## Technology Stack
 

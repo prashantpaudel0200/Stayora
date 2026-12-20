@@ -1,51 +1,48 @@
 const express = require("express");
 const router = express.Router();
 const wrapAsync = require("../utils/wrapAsync.js");
-const {isLoggedin, isOwner, validateListing} = require("../middleware.js");
+const { isLoggedin, isOwner, validateListing } = require("../middleware.js");
 
 const listingController = require("../controllers/listings.js");
 
-//INDEX ROUTE
-router.get("/", wrapAsync(listingController.index));    
+
+router
+    .route("/")
+    .get(wrapAsync(listingController.index))
+    .post(
+        isLoggedin("You must be logged in to create a listing"),
+        validateListing,
+        wrapAsync(listingController.uploadNewListing)
+    );
 
 //ADD NEW LISTING ROUTE
-router.get("/new", 
+router.get("/new",
     isLoggedin("You must be logged in to create new listing"),
     wrapAsync(listingController.renderNewListingForm)
 );
 
-//UPLOAD NEW LISTING
-router.post(
-    "/", 
-    isLoggedin("You must be logged in to create a listing"),
-    validateListing,
-    wrapAsync(listingController.uploadNewListing)
-);
+router
+    .route("/:id")
+    .get(wrapAsync(listingController.showListing))
+    .put(
+        isLoggedin("You must be logged in to edit a listing"),
+        isOwner,
+        validateListing,
+        wrapAsync(listingController.updateListing))
+    .delete(
+        isLoggedin("You must be logged in to delete a listing"),
+        isOwner,
+        wrapAsync(listingController.destroyListing)
+    );
 
-//SHOW ROUTE
-router.get("/:id",
-    wrapAsync(listingController.showListing)
-);
+
+
 
 //EDIT ROUTE
 router.get("/:id/edit",
     isLoggedin("You must be logged in to edit a listing"),
     isOwner,
     wrapAsync(listingController.renderEditForm)
-);
-
-//UPDATE ROUTE
-router.put("/:id",
-    isLoggedin("You must be logged in to edit a listing"),
-    isOwner,
-    validateListing,
-    wrapAsync(listingController.updateListing));
-
-//DELETE ROUTE
-router.delete("/:id", 
-    isLoggedin("You must be logged in to delete a listing"),
-    isOwner,
-    wrapAsync(listingController.destroyListing)
 );
 
 module.exports = router;
