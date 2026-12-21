@@ -16,6 +16,7 @@ module.exports.renderNewListingForm = async (req, res) => {
 
 
 module.exports.uploadNewListing = async (req, res) => {
+    console.log(req.body.listing);
     const newListing = new Listing(req.body.listing);
     newListing.owner = req.user.id;
     await newListing.save();

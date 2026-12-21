@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/prashantpaudel0200/Stayora#readme",
   "dependencies": {
+    "cloudinary": "^2.12.0",
     "connect-flash": "^0.1.1",
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
@@ -28,6 +29,7 @@
     "method-override": "^3.0.0",
     "mongoose": "^9.11.1",
     "multer": "^2.5.0",
+    "multer-storage-cloudinary-v2": "^1.0.3",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "passport-local-mongoose": "^9.2.1"
