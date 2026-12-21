@@ -150,8 +150,11 @@ vite.config.ts.timestamp-*
 
 #Specific Files
 .DS_Store
+.env
 
 #Entire Folders
 node_modules/
 dist/
 coverage/
+uploads/
+
