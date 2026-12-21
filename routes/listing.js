@@ -11,14 +11,12 @@ const upload = multer({ storage });
 router
     .route("/")
     .get(wrapAsync(listingController.index))
-    // .post(
-    //     isLoggedin("You must be logged in to create a listing"),
-    //     validateListing,
-    //     wrapAsync(listingController.uploadNewListing)
-    // );
-    .post(upload.single("listing[image]"),(req, res)=>{
-        res.send(req.file);
-    });
+    .post(
+        isLoggedin("You must be logged in to create a listing"),
+        upload.single("listing[image]"),
+        validateListing,
+        wrapAsync(listingController.uploadNewListing)
+    );
 
 //ADD NEW LISTING ROUTE
 router.get("/new",

@@ -13,9 +13,8 @@ const listingSchema = new Schema({
         type: String,
     },
     image: {
-        type: String,
-        default: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHUi7EcMdZaCd9PcuIPrjMbI1vzE8S1DGP-4qLDeX5wA&s=10",
-        set: (v) => v === "" ? undefined : v
+        url: String,
+        filename: String,
     },
     price: Number,
     location: String,
