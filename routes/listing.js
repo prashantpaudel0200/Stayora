@@ -30,6 +30,7 @@ router
     .put(
         isLoggedin("You must be logged in to edit a listing"),
         isOwner,
+        upload.single("listing[image]"),
         validateListing,
         wrapAsync(listingController.updateListing))
     .delete(
