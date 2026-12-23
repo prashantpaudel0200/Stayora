@@ -1,3 +1,14 @@
+<style>
+  .btn-search {
+    color: white;
+    background-color: #fe424d;
+    border-radius: 25px;
+  }
+  .me-2{
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+  }
+</style>
 <nav class="navbar sm:navbar-expand bg-1 fg-2 border-bottom sticky-top">
   <div class="container-fluid">
     <a class="navbar-brand" href="/listings"><i class="fa-regular fa-house"></i></a>
@@ -14,8 +25,16 @@
         <div class="nav nav-pills navbar-nav">
           <a class="nav-link" href="/listings">Explore</a>
         </div>
+        <div class="nav ms-auto">
+          <form class="d-flex" role="search">
+           <input class="form-control me-2" type="search" placeholder="Search destinations" />
+           <button class="btn btn-search" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search</button>
+          </form>
+        </div>
+
         <div class="nav nav-pills navbar-nav ms-auto">
-          
           <% if(!currentUser) { %>
             <a class="nav-link" href="/signup"><b>SignUp</b></a>
             <a class="nav-link" href="/login"><b>Login</b></a>
