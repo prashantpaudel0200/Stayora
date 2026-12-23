@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/prashantpaudel0200/Stayora#readme",
   "dependencies": {
+    "@mapbox/mapbox-sdk": "^0.16.2",
     "cloudinary": "^2.12.0",
     "connect-flash": "^0.1.1",
     "cookie-parser": "^1.4.7",
