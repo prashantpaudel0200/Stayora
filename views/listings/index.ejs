@@ -9,11 +9,18 @@
         text-align: center;
         margin-top: 2rem;
         margin-right: 2rem;
-        opacity: 0.76;
+        opacity: 0.7;
+        background: none;
+        border: 0;
+        color: inherit;
+        padding: 0;
     }
     .filter:hover{
         opacity: 1;
         cursor: pointer;
+    }
+    .filter.active{
+        opacity: 1;
     }
     .filter p {
         font-size: 0.8rem;
@@ -32,50 +39,50 @@
 </style>
 
 <div id="filters">
-    <div class="filter">
+    <button class="filter <%= activeCategory === 'trending' ? 'active' : '' %>" type="button" data-category="trending" aria-pressed="<%= activeCategory === 'trending' %>">
         <div><i class="fa-solid fa-fire"></i></div>
         <p>Trending</p> 
-    </div>
-    <div class="filter">
+    </button>
+    <button class="filter <%= activeCategory === 'rooms' ? 'active' : '' %>" type="button" data-category="rooms" aria-pressed="<%= activeCategory === 'rooms' %>">
         <div><i class="fa-solid fa-bed"></i></div>
         <p>Rooms</p>
-    </div>
-    <div class="filter">
+    </button>
+    <button class="filter <%= activeCategory === 'iconic-cities' ? 'active' : '' %>" type="button" data-category="iconic-cities" aria-pressed="<%= activeCategory === 'iconic-cities' %>">
         <div><i class="fa-solid fa-mountain-city"></i></div>
         <p>Iconic Cities</p>
-    </div>
-    <div class="filter">
+    </button>
+    <button class="filter <%= activeCategory === 'mountains' ? 'active' : '' %>" type="button" data-category="mountains" aria-pressed="<%= activeCategory === 'mountains' %>">
         <div><i class="fa-solid fa-mountain-sun"></i></div>
         <p>Mountains </p>
-    </div>
-    <div class="filter">
+    </button>
+    <button class="filter <%= activeCategory === 'castles' ? 'active' : '' %>" type="button" data-category="castles" aria-pressed="<%= activeCategory === 'castles' %>">
         <div><i class="fa-brands fa-fort-awesome"></i></div>
         <p>Castles </p>
-    </div>
-    <div class="filter">
+    </button>
+    <button class="filter <%= activeCategory === 'amazing-pools' ? 'active' : '' %>" type="button" data-category="amazing-pools" aria-pressed="<%= activeCategory === 'amazing-pools' %>">
         <div><i class="fa-solid fa-person-swimming"></i></div>
-        <p>Amazing Pool </p>
-    </div>
-    <div class="filter">
+        <p>Amazing Pools </p>
+    </button>
+    <button class="filter <%= activeCategory === 'camping' ? 'active' : '' %>" type="button" data-category="camping" aria-pressed="<%= activeCategory === 'camping' %>">
         <div><i class="fa-brands fa-gripfire"></i></div>
         <p>Camping </p>
-    </div>
-    <div class="filter">
+    </button>
+    <button class="filter <%= activeCategory === 'farms' ? 'active' : '' %>" type="button" data-category="farms" aria-pressed="<%= activeCategory === 'farms' %>">
         <div><i class="fa-solid fa-tractor"></i></div>
         <p>Farms </p>
-    </div>
-    <div class="filter">
+    </button>
+    <button class="filter <%= activeCategory === 'arctic' ? 'active' : '' %>" type="button" data-category="arctic" aria-pressed="<%= activeCategory === 'arctic' %>">
         <div><i class="fa-solid fa-snowflake"></i></div>
         <p>Arctic </p>
-    </div>
-    <div class="filter">
+    </button>
+    <button class="filter <%= activeCategory === 'domes' ? 'active' : '' %>" type="button" data-category="domes" aria-pressed="<%= activeCategory === 'domes' %>">
         <div><i class="fa-solid fa-landmark-dome"></i></div>
-        <p>Dome </p>
-    </div>
-    <div class="filter">
+        <p>Domes </p>
+    </button>
+    <button class="filter <%= activeCategory === 'boats' ? 'active' : '' %>" type="button" data-category="boats" aria-pressed="<%= activeCategory === 'boats' %>">
         <div><i class="fa-solid fa-sailboat"></i></div>
         <p>Boats </p>
-    </div>
+    </button>
 
     <div class="tax-toggle">
         <div class="form-field">
@@ -91,7 +98,8 @@
     
     </div>
 </div>
-        <div class="row row-cols-lg-3 space-manager mt-3">
+        <div id="listing-results-message" class="mt-3" role="status" aria-live="polite"><%= allListings.length === 0 ? "No listings match your filters." : "" %></div>
+        <div class="row row-cols-lg-3 space-manager mt-3" id="listing-results">
             <% for(let listings of allListings) { %>
                 <div class="card  listing-card"  style="width: 20rem;">
                     <a href="/listings/<%= listings._id %>" style="text-decoration: none; color: black;">
@@ -113,6 +121,111 @@
 
 
 <script>
+    const resultContainer = document.getElementById("listing-results");
+    const resultsMessage = document.getElementById("listing-results-message");
+    const categoryFilters = document.querySelectorAll(".filter[data-category]");
+    const searchForm = document.getElementById("location-search-form");
+    const searchInput = document.getElementById("location-search-input");
+    let activeCategory = "<%= activeCategory %>";
+
+    const updateListings = async () => {
+        const params = new URLSearchParams();
+        if (activeCategory) params.set("category", activeCategory);
+        if (searchInput.value.trim()) params.set("location", searchInput.value.trim());
+
+        resultsMessage.textContent = "Loading listings...";
+        try {
+            const response = await fetch(`/listings?${params.toString()}`, {
+                headers: { Accept: "application/json" },
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.message || "Unable to load listings.");
+
+            resultContainer.replaceChildren();
+            if (data.listings.length === 0) {
+                resultsMessage.textContent = "No listings match your filters.";
+                return;
+            }
+
+            resultsMessage.textContent = "";
+            data.listings.forEach((listing) => {
+                const card = document.createElement("div");
+                card.className = "card listing-card";
+                card.style.width = "20rem";
+
+                const link = document.createElement("a");
+                link.href = `/listings/${encodeURIComponent(listing._id)}`;
+                link.style.textDecoration = "none";
+                link.style.color = "black";
+
+                const image = document.createElement("img");
+                image.src = listing.image?.url || "";
+                image.className = "card-img-top";
+                image.alt = "Listing";
+                image.style.height = "20rem";
+                link.append(image);
+
+                const overlay = document.createElement("div");
+                overlay.className = "card-img-overlay";
+                link.append(overlay);
+
+                const body = document.createElement("div");
+                body.className = "card-body";
+                const text = document.createElement("p");
+                text.className = "class-text";
+                const title = document.createElement("b");
+                title.textContent = listing.title;
+                text.append(title, document.createElement("br"));
+                text.append(`NPR ${Number(listing.price).toLocaleString("en-NP")} / night`);
+
+                const taxInfo = document.createElement("i");
+                taxInfo.className = "tax-info";
+                taxInfo.textContent = "   +18% GST";
+                taxInfo.style.display = taxSwitch.checked ? "inline" : "none";
+                text.append(taxInfo);
+                body.append(text);
+                link.append(body);
+                card.append(link);
+                resultContainer.append(card);
+            });
+        } catch (error) {
+            resultContainer.replaceChildren();
+            resultsMessage.textContent = error.message || "Unable to load listings.";
+        }
+    };
+
+    categoryFilters.forEach((filter) => {
+        filter.addEventListener("click", () => {
+            activeCategory = activeCategory === filter.dataset.category ? "" : filter.dataset.category;
+            categoryFilters.forEach((button) => {
+                const isActive = button.dataset.category === activeCategory;
+                button.classList.toggle("active", isActive);
+                button.setAttribute("aria-pressed", String(isActive));
+            });
+            updateListings();
+        });
+    });
+
+    searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        updateListings();
+    });
+
+    searchInput.addEventListener("input", () => {
+        if (!searchInput.value.trim()) updateListings();
+    });
+
+    document.getElementById("listing-home-link").addEventListener("click", (event) => {
+        event.preventDefault();
+        activeCategory = "";
+        searchInput.value = "";
+        categoryFilters.forEach((button) => {
+            button.classList.remove("active");
+            button.setAttribute("aria-pressed", "false");
+        });
+        updateListings();
+    });
+
     let taxSwitch = document.getElementById("switchMdLabel");
     taxSwitch.addEventListener("click", ()=>{
        let taxInfo = document.getElementsByClassName("tax-info");
