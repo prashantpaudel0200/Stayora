@@ -15,8 +15,8 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
 
-
-const MONGO_URL = "mongodb://127.0.0.1:27017/stayora";
+const DB_URL = process.env.ATLASDB_URL;
+// const MONGO_URL = "mongodb://127.0.0.1:27017/stayora";
 
 app.set("views engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -64,7 +64,7 @@ main()
     });
 
 async function main() {
-    await mongoose.connect(MONGO_URL);
+    await mongoose.connect(DB_URL);
 }
 
 // app.get("/", (req, res) => {
