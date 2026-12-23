@@ -135,3 +135,10 @@ footer{
 .custom-alert .btn-close {
     margin-left: auto;
 }
+
+
+/* MAP */
+#map { 
+    height: 400px;
+    width: 80vh;
+}
