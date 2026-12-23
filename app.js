@@ -67,9 +67,9 @@ async function main() {
     await mongoose.connect(MONGO_URL);
 }
 
-app.get("/", (req, res) => {
-    res.send("Hi, I am root");
-});
+// app.get("/", (req, res) => {
+//     res.send("Hi, I am root");
+// });
 
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");

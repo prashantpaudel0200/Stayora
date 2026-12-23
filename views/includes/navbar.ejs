@@ -12,18 +12,18 @@
       </div>
       <div class="drawer-body">
         <div class="nav nav-pills navbar-nav">
-          <a class="nav-link" href="/">Home</a>
-          <a class="nav-link" href="/listings">All Listings</a>
-          <a class="nav-link" href="/listings/new">Add New Listing</a>
+          <a class="nav-link" href="/listings">Explore</a>
         </div>
         <div class="nav nav-pills navbar-nav ms-auto">
+          
           <% if(!currentUser) { %>
-            <a class="nav-link" href="/signup">SignUp</a>
-            <a class="nav-link" href="/login">Login</a>
+            <a class="nav-link" href="/signup"><b>SignUp</b></a>
+            <a class="nav-link" href="/login"><b>Login</b></a>
             <% } %>
 
               <% if(currentUser) { %>
-                <a class="nav-link" href="/logout">Logout</a>
+                <a class="nav-link" href="/listings/new">Add New Listing</a>
+                <a class="nav-link" href="/logout"><b>Logout</b></a>
                 <% } %>
         </div>
       </div>
