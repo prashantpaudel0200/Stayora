@@ -18,7 +18,6 @@ module.exports.renderNewListingForm = async (req, res) => {
     res.render("listings/new.ejs");
 }
 
-
 module.exports.uploadNewListing = async (req, res) => {
 
     let response = await geocodingClient
@@ -27,7 +26,6 @@ module.exports.uploadNewListing = async (req, res) => {
                 limit: 1
             })
     .send();
-
     let url = req.file.path;
     let filename = req.file.filename;
     const newListing = new Listing(req.body.listing);
