@@ -1,6 +1,63 @@
 <% layout("/layouts/boilerplate") -%>
-    <body>
-        <div class="row row-cols-lg-3 space-manager">
+<style>
+    #filters{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .filter{
+        text-align: center;
+        margin-top: 2rem;
+        margin-right: 2rem;
+        opacity: 0.76;
+    }
+    .filter:hover{
+        opacity: 1;
+        cursor: pointer;
+    }
+    .filter p {
+        font-size: 0.8rem;
+    }
+</style>
+
+<div id="filters">
+    <div class="filter">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p> 
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Rooms</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>Iconic Cities</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-mountain-sun"></i></div>
+        <p>Mountains </p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p>Castles </p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing Pool </p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-brands fa-gripfire"></i></div>
+        <p>Camping </p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-tractor"></i></div>
+        <p>Farms </p>
+    </div>
+     <div class="filter">
+        <div><i class="fa-solid fa-snowflake"></i></div>
+        <p>Arctic </p>
+    </div>
+</div>
+        <div class="row row-cols-lg-3 space-manager mt-3">
             <% for(let listings of allListings) { %>
                 <div class="card  listing-card"  style="width: 20rem;">
                     <a href="/listings/<%= listings._id %>" style="text-decoration: none; color: black;">
@@ -18,4 +75,3 @@
                 </div>
                 <% } %>
         </div>
-    </body>
