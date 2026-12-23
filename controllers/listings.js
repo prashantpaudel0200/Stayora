@@ -34,10 +34,9 @@ module.exports.uploadNewListing = async (req, res) => {
     newListing.owner = req.user.id;
     newListing.image = {url, filename};
     newListing.geometry = response.body.features[0].geometry;
-    
-    // await newListing.save();
-    // req.flash("success", "New Listing Created!");
-    // res.redirect("/listings");
+    await newListing.save();
+    req.flash("success", "New Listing Created!");
+    res.redirect("/listings");
 }
 
 
