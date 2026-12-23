@@ -11,7 +11,7 @@
 </style>
 <nav class="navbar sm:navbar-expand bg-1 fg-2 border-bottom sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-house"></i></a>
+    <a class="navbar-brand" href="/listings" id="listing-home-link" aria-label="Stayora home"><i class="fa-regular fa-house"></i></a>
     <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNavAltMarkup"
       aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon" aria-hidden="true"></span>
@@ -26,8 +26,8 @@
           <a class="nav-link" href="/listings">Explore</a>
         </div>
         <div class="nav ms-auto">
-          <form class="d-flex" role="search">
-           <input class="form-control me-2" type="search" placeholder="Search destinations" />
+          <form class="d-flex" role="search" action="/listings" method="GET" id="location-search-form">
+           <input class="form-control me-2" type="search" name="location" id="location-search-input" value="<%= typeof locationQuery !== 'undefined' ? locationQuery : '' %>" placeholder="Search destinations" />
            <button class="btn btn-search" type="submit">
             <i class="fa-solid fa-magnifying-glass"></i>
             Search</button>

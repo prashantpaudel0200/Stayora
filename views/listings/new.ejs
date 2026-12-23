@@ -19,6 +19,16 @@
                     </div>
 
                     <div class="mb-3">
+                        <label for="category" class="form-label">Category:</label>
+                        <select name="listing[category]" id="category" class="form-select" required>
+                            <option value="" selected disabled>Select a category</option>
+                            <% listingCategories.forEach((category) => { %>
+                                <option value="<%= category.value %>"><%= category.label %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
                         <label for="image" class="form-label">Upload Listing Image:</label>
                         <input 
                             name="listing[image]" 

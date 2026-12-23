@@ -1,4 +1,5 @@
 const Listing = require("../models/listing");
+const listingCategories = require("../utils/listingCategories.js");
 const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
@@ -6,16 +7,36 @@ const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
 
 module.exports.index = async (req, res) => {
-    let allListings = await Listing.find({})
-        .catch((err) => {
-            console.log("Fail to fetch listing data", err);
-        });
-    res.render("listings/index.ejs", { allListings });
+    const { category } = req.query;
+    const location = typeof req.query.location === "string" ? req.query.location.trim() : "";
+
+    if (category && !listingCategories.some((option) => option.value === category)) {
+        return res.status(400).json({ message: "Invalid listing category." });
+    }
+
+    const filters = {};
+    if (category) {
+        filters.category = category;
+    }
+    if (location) {
+        filters.location = { $regex: location, $options: "i" };
+    }
+
+    const allListings = await Listing.find(filters);
+    if (req.get("Accept")?.includes("application/json")) {
+        return res.json({ listings: allListings });
+    }
+    res.render("listings/index.ejs", {
+        allListings,
+        listingCategories,
+        activeCategory: category || "",
+        locationQuery: location,
+    });
 }
 
 
 module.exports.renderNewListingForm = async (req, res) => {
-    res.render("listings/new.ejs");
+    res.render("listings/new.ejs", { listingCategories });
 }
 
 module.exports.uploadNewListing = async (req, res) => {
@@ -63,7 +84,7 @@ module.exports.renderEditForm = async (req, res) => {
         req.flash("error", "Cannot find that listing!");
         return res.redirect("/listings");
     } else {
-    return res.render("listings/edit.ejs", { listing });
+    return res.render("listings/edit.ejs", { listing, listingCategories });
     }
 }
 
