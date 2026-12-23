@@ -3,6 +3,7 @@
     #filters{
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
     }
     .filter{
         text-align: center;
@@ -16,6 +17,17 @@
     }
     .filter p {
         font-size: 0.8rem;
+    }
+    .tax-info{
+        display: none;
+    }
+
+    .tax-toggle{
+        border: 1px solid black;
+        border-radius: 1rem;
+        height: 3.25rem;
+        padding: 1rem;
+        margin-left: 5rem;
     }
 </style>
 
@@ -52,9 +64,31 @@
         <div><i class="fa-solid fa-tractor"></i></div>
         <p>Farms </p>
     </div>
-     <div class="filter">
+    <div class="filter">
         <div><i class="fa-solid fa-snowflake"></i></div>
         <p>Arctic </p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-landmark-dome"></i></div>
+        <p>Dome </p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-sailboat"></i></div>
+        <p>Boats </p>
+    </div>
+
+    <div class="tax-toggle">
+        <div class="form-field">
+            <div class="switch">
+             <input
+              type="checkbox"
+              value="" 
+              id="switchMdLabel" 
+              role="switch" switch>
+            </div> 
+            <label for="switchMdLabel">Display Total After Taxes</label>
+        </div>
+    
     </div>
 </div>
         <div class="row row-cols-lg-3 space-manager mt-3">
@@ -69,9 +103,26 @@
                                     <%= listings.title %>
                                 </b><br>
                                 NPR <%= listings.price.toLocaleString('en-NP') %> / night
+                                <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
                             </p>
                         </div>
                     </a>
                 </div>
                 <% } %>
         </div>
+
+
+<script>
+    let taxSwitch = document.getElementById("switchMdLabel");
+    taxSwitch.addEventListener("click", ()=>{
+       let taxInfo = document.getElementsByClassName("tax-info");
+       for(info of taxInfo){
+        if(info.style.display != "inline"){
+             info.style.display = "inline";
+        } else{
+            info.style.display = "none";
+        }
+       
+       }
+    })
+</script>
