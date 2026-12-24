@@ -158,3 +158,4 @@ dist/
 coverage/
 uploads/
 
+**/.DS_Store

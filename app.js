@@ -15,6 +15,8 @@ const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
+const wrapAsync = require("./utils/wrapAsync.js");
+const listingController = require("./controllers/listings.js");
 
 const DB_URL = process.env.ATLASDB_URL;
 // const MONGO_URL = "mongodb://127.0.0.1:27017/stayora";
@@ -31,7 +33,7 @@ app.engine("ejs", ejsMate);
 const store = MongoStore.create({
     mongoUrl: DB_URL,
     crypto: {
-        secret: "mysupersecretcode",
+        secret: process.env.SECRET,
     },
     touchAfter: 24 * 60 * 60,
 });
@@ -42,7 +44,7 @@ store.on("error", (err) => {
 
 const sessionOptions = {
     store,
-    secret: "mysupersecretcode",
+    secret: process.env.SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: {
@@ -81,9 +83,9 @@ async function main() {
     await mongoose.connect(DB_URL);
 }
 
-// app.get("/", (req, res) => {
-//     res.send("Hi, I am root");
-// });
+app.get("/", 
+    wrapAsync(listingController.index)
+);
 
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
