@@ -48,3 +48,4 @@ togglePassword.addEventListener("click", function () {
     }
 
 });
+

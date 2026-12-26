@@ -20,6 +20,7 @@ const listingController = require("./controllers/listings.js");
 
 const DB_URL = process.env.ATLASDB_URL;
 // const MONGO_URL = "mongodb://127.0.0.1:27017/stayora";
+// const DB_URL = "mongodb://127.0.0.1:27017/stayora";
 
 app.set("views engine", "ejs");
 app.set("views", path.join(__dirname, "views"));

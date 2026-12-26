@@ -1,241 +1,772 @@
+
 <% layout("/layouts/boilerplate") -%>
+
 <style>
-    #filters{
+    /* =========================
+       FILTER SECTION
+    ========================= */
+
+    #filters-container {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    #filters {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        gap: 1.5rem;
     }
-    .filter{
+
+    .filter {
         text-align: center;
-        margin-top: 1.5rem;
-        margin-right: 1.5rem;
         opacity: 0.7;
         background: none;
         border: 0;
         color: inherit;
         padding: 0;
-    }
-    .filter:hover{
-        opacity: 1;
+        margin: 0;
+        min-width: 55px;
         cursor: pointer;
     }
-    .filter.active{
+
+    .filter:hover {
         opacity: 1;
     }
-    .filter p {
-        font-size: 0.8rem;
-    }
-    .tax-info{
-        display: none;
+
+    .filter.active {
+        opacity: 1;
     }
 
-    .tax-toggle{
+    .filter p {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+
+    /* Mobile Filter Button */
+    #mobile-filter-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.7rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background-color: white;
+        color: #222;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    #mobile-filter-btn:hover {
+        background-color: #f7f7f7;
+    }
+
+    /* Tax Toggle */
+    .tax-toggle {
         border: 1px solid black;
         border-radius: 1rem;
         height: 3.25rem;
         padding: 1rem;
-        margin-left: 5rem;
+        margin-left: 1rem;
+        white-space: nowrap;
+    }
+
+    .tax-info {
+        display: none;
+    }
+
+    /* =========================
+       MOBILE RESPONSIVENESS
+    ========================= */
+
+    @media (max-width: 768px) {
+
+        #filters-container {
+            justify-content: flex-end;
+        }
+
+        #mobile-filter-btn {
+            display: flex;
+        }
+
+        /* Dropdown Toolbox */
+        #filters {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: min(280px, 90vw);
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 1rem;
+            background-color: white;
+            border: 1px solid #eee;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.3rem;
+        }
+
+        /* Open Dropdown */
+        #filters.show {
+            display: flex;
+        }
+
+        /* Individual Filter */
+        #filters .filter {
+            display: flex;
+            align-items: center;
+            text-align: left;
+            gap: 1rem;
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin: 0;
+        }
+
+        #filters .filter div {
+            width: 20px;
+            text-align: center;
+        }
+
+        #filters .filter p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        #filters .filter:hover,
+        #filters .filter.active {
+            background-color: #f2f2f2;
+        }
+
+        /* Tax Toggle inside Dropdown */
+        .tax-toggle {
+            margin: 0.5rem 0 0;
+            width: 100%;
+            height: auto;
+            padding: 0.8rem;
+        }
+    }
+
+    /* =========================
+       DESKTOP
+    ========================= */
+
+    @media (min-width: 769px) {
+        #filters {
+            display: flex !important;
+        }
     }
 </style>
 
-<div id="filters">
-    <button class="filter <%= activeCategory === 'trending' ? 'active' : '' %>" type="button" data-category="trending" aria-pressed="<%= activeCategory === 'trending' %>">
-        <div><i class="fa-solid fa-fire"></i></div>
-        <p>Trending</p> 
-    </button>
-    <button class="filter <%= activeCategory === 'rooms' ? 'active' : '' %>" type="button" data-category="rooms" aria-pressed="<%= activeCategory === 'rooms' %>">
-        <div><i class="fa-solid fa-bed"></i></div>
-        <p>Rooms</p>
-    </button>
-    <button class="filter <%= activeCategory === 'iconic-cities' ? 'active' : '' %>" type="button" data-category="iconic-cities" aria-pressed="<%= activeCategory === 'iconic-cities' %>">
-        <div><i class="fa-solid fa-mountain-city"></i></div>
-        <p>Iconic Cities</p>
-    </button>
-    <button class="filter <%= activeCategory === 'mountains' ? 'active' : '' %>" type="button" data-category="mountains" aria-pressed="<%= activeCategory === 'mountains' %>">
-        <div><i class="fa-solid fa-mountain-sun"></i></div>
-        <p>Mountains </p>
-    </button>
-    <button class="filter <%= activeCategory === 'castles' ? 'active' : '' %>" type="button" data-category="castles" aria-pressed="<%= activeCategory === 'castles' %>">
-        <div><i class="fa-brands fa-fort-awesome"></i></div>
-        <p>Castles </p>
-    </button>
-    <button class="filter <%= activeCategory === 'amazing-pools' ? 'active' : '' %>" type="button" data-category="amazing-pools" aria-pressed="<%= activeCategory === 'amazing-pools' %>">
-        <div><i class="fa-solid fa-person-swimming"></i></div>
-        <p>Amazing Pools </p>
-    </button>
-    <button class="filter <%= activeCategory === 'camping' ? 'active' : '' %>" type="button" data-category="camping" aria-pressed="<%= activeCategory === 'camping' %>">
-        <div><i class="fa-brands fa-gripfire"></i></div>
-        <p>Camping </p>
-    </button>
-    <button class="filter <%= activeCategory === 'farms' ? 'active' : '' %>" type="button" data-category="farms" aria-pressed="<%= activeCategory === 'farms' %>">
-        <div><i class="fa-solid fa-tractor"></i></div>
-        <p>Farms </p>
-    </button>
-    <button class="filter <%= activeCategory === 'arctic' ? 'active' : '' %>" type="button" data-category="arctic" aria-pressed="<%= activeCategory === 'arctic' %>">
-        <div><i class="fa-solid fa-snowflake"></i></div>
-        <p>Arctic </p>
-    </button>
-    <button class="filter <%= activeCategory === 'domes' ? 'active' : '' %>" type="button" data-category="domes" aria-pressed="<%= activeCategory === 'domes' %>">
-        <div><i class="fa-solid fa-landmark-dome"></i></div>
-        <p>Domes </p>
-    </button>
-    <button class="filter <%= activeCategory === 'boats' ? 'active' : '' %>" type="button" data-category="boats" aria-pressed="<%= activeCategory === 'boats' %>">
-        <div><i class="fa-solid fa-sailboat"></i></div>
-        <p>Boats </p>
+
+<!-- =========================
+     FILTERS
+========================= -->
+
+<div id="filters-container">
+
+    <!-- Mobile Filter Button -->
+    <button
+        id="mobile-filter-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="filters">
+
+        <i class="fa-solid fa-sliders"></i>
+        Filter
+
     </button>
 
-    <div class="tax-toggle">
-        <div class="form-field">
-            <div class="switch">
-             <input
-              type="checkbox"
-              value="" 
-              id="switchMdLabel" 
-              role="switch" switch>
-            </div> 
-            <label for="switchMdLabel">Total After Taxes</label>
-        </div>
-    
-    </div>
-</div>
-        <div id="listing-results-message" class="mt-3" role="status" aria-live="polite"><%= allListings.length === 0 ? "No listings match your filters." : "" %></div>
-        <div class="row row-cols-lg-3 space-manager mt-3" id="listing-results">
-            <% for(let listings of allListings) { %>
-                <div class="card  listing-card"  style="width: 20rem;">
-                    <a href="/listings/<%= listings._id %>" style="text-decoration: none; color: black;">
-                        <img src="<%=listings.image.url%>" class="card-img-top" alt="Listing" style="height: 20rem;">
-                        <div class="card-img-overlay"></div>
-                        <div class="card-body">
-                            <p class="class-text">
-                                <b>
-                                    <%= listings.title %>
-                                </b><br>
-                                NPR <%= listings.price.toLocaleString('en-NP') %> / night
-                                <i class="tax-info">&nbsp; &nbsp; +18% VAT</i>
-                            </p>
-                        </div>
-                    </a>
+
+    <!-- All Category Filters -->
+    <div id="filters">
+
+        <button
+            class="filter <%= activeCategory === 'trending' ? 'active' : '' %>"
+            type="button"
+            data-category="trending"
+            aria-pressed="<%= activeCategory === 'trending' %>">
+
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'rooms' ? 'active' : '' %>"
+            type="button"
+            data-category="rooms"
+            aria-pressed="<%= activeCategory === 'rooms' %>">
+
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'iconic-cities' ? 'active' : '' %>"
+            type="button"
+            data-category="iconic-cities"
+            aria-pressed="<%= activeCategory === 'iconic-cities' %>">
+
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <p>Iconic Cities</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'mountains' ? 'active' : '' %>"
+            type="button"
+            data-category="mountains"
+            aria-pressed="<%= activeCategory === 'mountains' %>">
+
+            <div><i class="fa-solid fa-mountain-sun"></i></div>
+            <p>Mountains</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'castles' ? 'active' : '' %>"
+            type="button"
+            data-category="castles"
+            aria-pressed="<%= activeCategory === 'castles' %>">
+
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p>Castles</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'amazing-pools' ? 'active' : '' %>"
+            type="button"
+            data-category="amazing-pools"
+            aria-pressed="<%= activeCategory === 'amazing-pools' %>">
+
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Amazing Pools</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'camping' ? 'active' : '' %>"
+            type="button"
+            data-category="camping"
+            aria-pressed="<%= activeCategory === 'camping' %>">
+
+            <div><i class="fa-brands fa-gripfire"></i></div>
+            <p>Camping</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'farms' ? 'active' : '' %>"
+            type="button"
+            data-category="farms"
+            aria-pressed="<%= activeCategory === 'farms' %>">
+
+            <div><i class="fa-solid fa-tractor"></i></div>
+            <p>Farms</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'arctic' ? 'active' : '' %>"
+            type="button"
+            data-category="arctic"
+            aria-pressed="<%= activeCategory === 'arctic' %>">
+
+            <div><i class="fa-solid fa-snowflake"></i></div>
+            <p>Arctic</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'domes' ? 'active' : '' %>"
+            type="button"
+            data-category="domes"
+            aria-pressed="<%= activeCategory === 'domes' %>">
+
+            <div><i class="fa-solid fa-landmark-dome"></i></div>
+            <p>Domes</p>
+
+        </button>
+
+
+        <button
+            class="filter <%= activeCategory === 'boats' ? 'active' : '' %>"
+            type="button"
+            data-category="boats"
+            aria-pressed="<%= activeCategory === 'boats' %>">
+
+            <div><i class="fa-solid fa-sailboat"></i></div>
+            <p>Boats</p>
+
+        </button>
+
+
+        <!-- Tax Toggle -->
+        <div class="tax-toggle">
+
+            <div class="form-field">
+
+                <div class="switch">
+                    <input
+                        type="checkbox"
+                        id="switchMdLabel"
+                        role="switch"
+                        switch>
                 </div>
-                <% } %>
+
+                <label for="switchMdLabel">
+                    Total After Taxes
+                </label>
+
+            </div>
+
         </div>
 
+    </div>
+
+</div>
+
+
+<!-- =========================
+     LISTING RESULTS MESSAGE
+========================= -->
+
+<div
+    id="listing-results-message"
+    class="mt-3"
+    role="status"
+    aria-live="polite">
+
+    <%= allListings.length === 0
+        ? "No listings match your filters."
+        : "" %>
+
+</div>
+
+
+<!-- =========================
+     LISTING CARDS
+========================= -->
+
+<div
+    class="row row-cols-lg-3 space-manager mt-3"
+    id="listing-results">
+
+    <% for (let listings of allListings) { %>
+
+        <div class="card listing-card" style="width: 20rem;">
+
+            <a
+                href="/listings/<%= listings._id %>"
+                style="text-decoration: none; color: black;">
+
+                <img
+                    src="<%= listings.image.url %>"
+                    class="card-img-top"
+                    alt="Listing"
+                    style="height: 20rem;">
+
+                <div class="card-img-overlay"></div>
+
+                <div class="card-body">
+
+                    <p class="card-text">
+
+                        <b>
+                            <%= listings.title %>
+                        </b>
+
+                        <br>
+
+                        NPR <%= listings.price.toLocaleString('en-NP') %> / night
+
+                        <i class="tax-info">
+                            &nbsp;&nbsp; +18% VAT
+                        </i>
+
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
 
 <script>
+
+    // DOM Elements
     const resultContainer = document.getElementById("listing-results");
     const resultsMessage = document.getElementById("listing-results-message");
+
     const categoryFilters = document.querySelectorAll(".filter[data-category]");
+
     const searchForm = document.getElementById("location-search-form");
     const searchInput = document.getElementById("location-search-input");
+
+    const filtersContainer = document.getElementById("filters");
+    const mobileFilterBtn = document.getElementById("mobile-filter-btn");
+
+    const taxSwitch = document.getElementById("switchMdLabel");
+
     let activeCategory = "<%= activeCategory %>";
 
-    const updateListings = async () => {
-        const params = new URLSearchParams();
-        if (activeCategory) params.set("category", activeCategory);
-        if (searchInput.value.trim()) params.set("location", searchInput.value.trim());
 
-        resultsMessage.textContent = "Loading listings...";
-        try {
-            const response = await fetch(`/listings?${params.toString()}`, {
-                headers: { Accept: "application/json" },
-            });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.message || "Unable to load listings.");
+    // =========================
+    // MOBILE FILTER DROPDOWN
+    // =========================
 
-            resultContainer.replaceChildren();
-            if (data.listings.length === 0) {
-                resultsMessage.textContent = "No listings match your filters.";
-                return;
-            }
+    mobileFilterBtn.addEventListener("click", () => {
 
-            resultsMessage.textContent = "";
-            data.listings.forEach((listing) => {
-                const card = document.createElement("div");
-                card.className = "card listing-card";
-                card.style.width = "20rem";
+        const isOpen = filtersContainer.classList.toggle("show");
 
-                const link = document.createElement("a");
-                link.href = `/listings/${encodeURIComponent(listing._id)}`;
-                link.style.textDecoration = "none";
-                link.style.color = "black";
+        mobileFilterBtn.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
 
-                const image = document.createElement("img");
-                image.src = listing.image?.url || "";
-                image.className = "card-img-top";
-                image.alt = "Listing";
-                image.style.height = "20rem";
-                link.append(image);
+    });
 
-                const overlay = document.createElement("div");
-                overlay.className = "card-img-overlay";
-                link.append(overlay);
 
-                const body = document.createElement("div");
-                body.className = "card-body";
-                const text = document.createElement("p");
-                text.className = "class-text";
-                const title = document.createElement("b");
-                title.textContent = listing.title;
-                text.append(title, document.createElement("br"));
-                text.append(`NPR ${Number(listing.price).toLocaleString("en-NP")} / night`);
+    // Close dropdown after clicking outside
+    document.addEventListener("click", (event) => {
 
-                const taxInfo = document.createElement("i");
-                taxInfo.className = "tax-info";
-                taxInfo.textContent = "   +18% GST";
-                taxInfo.style.display = taxSwitch.checked ? "inline" : "none";
-                text.append(taxInfo);
-                body.append(text);
-                link.append(body);
-                card.append(link);
-                resultContainer.append(card);
-            });
-        } catch (error) {
-            resultContainer.replaceChildren();
-            resultsMessage.textContent = error.message || "Unable to load listings.";
+        if (!event.target.closest("#filters-container")) {
+
+            filtersContainer.classList.remove("show");
+
+            mobileFilterBtn.setAttribute("aria-expanded", "false");
+
         }
+
+    });
+
+
+    // Close dropdown on Escape key
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+
+            filtersContainer.classList.remove("show");
+
+            mobileFilterBtn.setAttribute("aria-expanded", "false");
+
+            mobileFilterBtn.focus();
+
+        }
+
+    });
+
+
+    // =========================
+    // TAX CALCULATION DISPLAY
+    // =========================
+
+    const updateTaxDisplay = () => {
+
+        const taxInfo = document.querySelectorAll(".tax-info");
+
+        taxInfo.forEach((info) => {
+
+            info.style.display = taxSwitch.checked ? "inline" : "none";
+
+        });
+
     };
 
-    categoryFilters.forEach((filter) => {
-        filter.addEventListener("click", () => {
-            activeCategory = activeCategory === filter.dataset.category ? "" : filter.dataset.category;
-            categoryFilters.forEach((button) => {
-                const isActive = button.dataset.category === activeCategory;
-                button.classList.toggle("active", isActive);
-                button.setAttribute("aria-pressed", String(isActive));
+
+    // Tax Switch Event
+    taxSwitch.addEventListener("change", updateTaxDisplay);
+
+
+    // =========================
+    // UPDATE LISTINGS
+    // =========================
+
+    const updateListings = async () => {
+
+        const params = new URLSearchParams();
+
+        if (activeCategory) {
+            params.set("category", activeCategory);
+        }
+
+        if (searchInput.value.trim()) {
+            params.set("location", searchInput.value.trim());
+        }
+
+
+        resultsMessage.textContent = "Loading listings...";
+
+        try {
+
+            const response = await fetch(`/listings?${params.toString()}`, {
+
+                headers: {
+                    Accept: "application/json"
+                }
+
             });
+
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message || "Unable to load listings."
+                );
+
+            }
+
+
+            // Clear Previous Listings
+            resultContainer.replaceChildren();
+
+
+            // No Listings Found
+            if (data.listings.length === 0) {
+
+                resultsMessage.textContent =
+                    "No listings match your filters.";
+
+                return;
+
+            }
+
+
+            resultsMessage.textContent = "";
+
+
+            // Generate Listing Cards
+            data.listings.forEach((listing) => {
+
+                const card = document.createElement("div");
+
+                card.className = "card listing-card";
+
+                card.style.width = "20rem";
+
+
+                // Listing Link
+                const link = document.createElement("a");
+
+                link.href = `/listings/${encodeURIComponent(listing._id)}`;
+
+                link.style.textDecoration = "none";
+
+                link.style.color = "black";
+
+
+                // Listing Image
+                const image = document.createElement("img");
+
+                image.src = listing.image?.url || "";
+
+                image.className = "card-img-top";
+
+                image.alt = "Listing";
+
+                image.style.height = "20rem";
+
+                link.append(image);
+
+
+                // Image Overlay
+                const overlay = document.createElement("div");
+
+                overlay.className = "card-img-overlay";
+
+                link.append(overlay);
+
+
+                // Card Body
+                const body = document.createElement("div");
+
+                body.className = "card-body";
+
+
+                // Listing Title and Price
+                const text = document.createElement("p");
+
+                text.className = "card-text";
+
+
+                const title = document.createElement("b");
+
+                title.textContent = listing.title;
+
+
+                text.append(title, document.createElement("br"));
+
+                text.append(
+                    `NPR ${Number(listing.price).toLocaleString("en-NP")} / night`
+                );
+
+
+                // Tax Information
+                const taxInfo = document.createElement("i");
+
+                taxInfo.className = "tax-info";
+
+                taxInfo.textContent = "   +18% VAT";
+
+                taxInfo.style.display = taxSwitch.checked
+                    ? "inline"
+                    : "none";
+
+
+                text.append(taxInfo);
+
+                body.append(text);
+
+                link.append(body);
+
+                card.append(link);
+
+                resultContainer.append(card);
+
+            });
+
+        } catch (error) {
+
+            resultContainer.replaceChildren();
+
+            resultsMessage.textContent =
+                error.message || "Unable to load listings.";
+
+        }
+
+    };
+
+
+    // =========================
+    // CATEGORY FILTER EVENTS
+    // =========================
+
+    categoryFilters.forEach((filter) => {
+
+        filter.addEventListener("click", () => {
+
+            // Toggle Selected Category
+            activeCategory =
+                activeCategory === filter.dataset.category
+                    ? ""
+                    : filter.dataset.category;
+
+
+            // Update Active Button
+            categoryFilters.forEach((button) => {
+
+                const isActive =
+                    button.dataset.category === activeCategory;
+
+                button.classList.toggle("active", isActive);
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(isActive)
+                );
+
+            });
+
+
+            // Close Mobile Dropdown
+            filtersContainer.classList.remove("show");
+
+            mobileFilterBtn.setAttribute("aria-expanded", "false");
+
+
+            // Fetch Listings
             updateListings();
+
         });
+
     });
+
+
+    // =========================
+    // LOCATION SEARCH
+    // =========================
 
     searchForm.addEventListener("submit", (event) => {
+
         event.preventDefault();
+
         updateListings();
+
     });
 
+
+    // Update Listings When Search Is Cleared
     searchInput.addEventListener("input", () => {
-        if (!searchInput.value.trim()) updateListings();
+
+        if (!searchInput.value.trim()) {
+
+            updateListings();
+
+        }
+
     });
+
+
+    // =========================
+    // HOME LINK
+    // =========================
 
     document.getElementById("listing-home-link").addEventListener("click", (event) => {
+
         event.preventDefault();
+
+
+        // Reset Category
         activeCategory = "";
+
         searchInput.value = "";
+
+
+        // Remove Active Category
         categoryFilters.forEach((button) => {
+
             button.classList.remove("active");
+
             button.setAttribute("aria-pressed", "false");
+
         });
+
+
+        // Update Listings
         updateListings();
+
     });
 
-    let taxSwitch = document.getElementById("switchMdLabel");
-    taxSwitch.addEventListener("click", ()=>{
-       let taxInfo = document.getElementsByClassName("tax-info");
-       for(info of taxInfo){
-        if(info.style.display != "inline"){
-             info.style.display = "inline";
-        } else{
-            info.style.display = "none";
-        }
-       
-       }
-    })
 </script>
